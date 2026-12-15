@@ -10,6 +10,7 @@ public class FirebaseNotificationConfig : ScriptableObject
     public bool useDefaultColor;
     public Color defaultColor = Color.white;
     public string defaultChannelId = "";
+    public string defaultChannelName = "";
     public List<string> topics = new List<string>();
     public bool requestPermissionOnInit;
 

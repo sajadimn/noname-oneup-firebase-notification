@@ -10,6 +10,9 @@ using Firebase.Messaging;
 
 public class FirebaseNotification : Singleton<FirebaseNotification>
 {
+    private const int AndroidChannelMinSdk = 26;
+    private const int AndroidImportanceDefault = 3;
+
     public event Action<string> TokenReceived;
     public event Action<FirebaseNotificationMessage> MessageReceived;
 
@@ -18,6 +21,7 @@ public class FirebaseNotification : Singleton<FirebaseNotification>
     private FirebaseNotificationConfig config;
     private bool failed;
     private bool permissionRequested;
+    private string channelName;
 
     public FirebaseNotification()
     {
@@ -40,6 +44,10 @@ public class FirebaseNotification : Singleton<FirebaseNotification>
 
         if (config.requestPermissionOnInit)
             permissionRequested = true;
+
+        if (string.IsNullOrEmpty(channelName))
+            channelName = config.defaultChannelName;
+        RegisterDefaultChannel();
 
         if (Application.isEditor)
         {
@@ -77,6 +85,16 @@ public class FirebaseNotification : Singleton<FirebaseNotification>
             AskPermission();
     }
 
+    public void SetDefaultChannelName(string name)
+    {
+        if (string.IsNullOrEmpty(name))
+            return;
+
+        channelName = name;
+        if (IsInitStarted)
+            RegisterDefaultChannel();
+    }
+
     public void Subscribe(string topic)
     {
         topics.Request(topic, true);
@@ -85,6 +103,33 @@ public class FirebaseNotification : Singleton<FirebaseNotification>
     public void Unsubscribe(string topic)
     {
         topics.Request(topic, false);
+    }
+
+    private void RegisterDefaultChannel()
+    {
+        if (Application.isEditor || string.IsNullOrEmpty(config.defaultChannelId) || string.IsNullOrEmpty(channelName))
+            return;
+
+#if UNITY_ANDROID
+        try
+        {
+            using (AndroidJavaClass version = new AndroidJavaClass("android.os.Build$VERSION"))
+            {
+                if (version.GetStatic<int>("SDK_INT") < AndroidChannelMinSdk)
+                    return;
+            }
+
+            using (AndroidJavaClass player = new AndroidJavaClass("com.unity3d.player.UnityPlayer"))
+            using (AndroidJavaObject activity = player.GetStatic<AndroidJavaObject>("currentActivity"))
+            using (AndroidJavaObject manager = activity.Call<AndroidJavaObject>("getSystemService", "notification"))
+            using (AndroidJavaObject channel = new AndroidJavaObject("android.app.NotificationChannel", config.defaultChannelId, channelName, AndroidImportanceDefault))
+                manager.Call("createNotificationChannel", channel);
+        }
+        catch (Exception exception)
+        {
+            Debug.LogWarning($"FirebaseNotification - Channel {config.defaultChannelId} failed: {exception.GetBaseException().Message}");
+        }
+#endif
     }
 
     private void Fail(string reason)
