@@ -6,7 +6,7 @@ using Newtonsoft.Json.Linq;
 
 public static class FirebaseNotificationManifestEditor
 {
-    public const string FirebaseVersion = "13.14.0";
+    public const string FirebaseVersion = "13.17.1";
     public const string DependencyManagerVersion = "1.2.187";
     public const string FirebaseFolder = "Assets/Firebase";
     public const string MessagingDll = "Assets/Firebase/Plugins/Firebase.Messaging.dll";

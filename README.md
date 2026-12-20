@@ -21,3 +21,9 @@ Firebase Cloud Messaging (push notifications) for Android and iOS. It does not n
 1. Add this package. It creates `Assets/Settings/FirebaseNotification/Resources/FirebaseNotificationConfig.asset` and the SDK versions config.
 2. In the config, set the default icon (a drawable name), color, channel id and name, topics and whether to ask for permission at `Init`.
 3. Call `FirebaseNotification.Instance.Init();` at boot.
+
+## Unity versions
+Works on Unity 2021.3 and newer, including Unity 6.7. It installs Firebase 13.17.1 by default (Firebase 14 needs Swift Packages for iOS builds). Google's External Dependency Manager is deprecated: add [noname-oneup-dependency-manager](https://github.com/sajadimn/noname-oneup-dependency-manager) to use Unity's External Dependency Manager instead (Unity 2022.3 and newer).
+
+## Changelog
+- 1.1.1: default Firebase 13.17.1.
