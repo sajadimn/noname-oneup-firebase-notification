@@ -26,4 +26,5 @@ Firebase Cloud Messaging (push notifications) for Android and iOS. It does not n
 Works on Unity 2021.3 and newer, including Unity 6.7. It installs Firebase 13.17.1 by default (Firebase 14 needs Swift Packages for iOS builds). Google's External Dependency Manager is deprecated: add [noname-oneup-dependency-manager](https://github.com/sajadimn/noname-oneup-dependency-manager) to use Unity's External Dependency Manager instead (Unity 2022.3 and newer).
 
 ## Changelog
+- 1.1.2: web builds log one warning and start nothing; `RequestPermission` answers `false`.
 - 1.1.1: default Firebase 13.17.1.
