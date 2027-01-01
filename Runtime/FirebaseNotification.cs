@@ -1,3 +1,6 @@
+#if ONEUP_FIREBASE_MESSAGING && UNITY_WEBGL && !UNITY_EDITOR
+#undef ONEUP_FIREBASE_MESSAGING
+#endif
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -55,7 +58,9 @@ public class FirebaseNotification : Singleton<FirebaseNotification>
             return;
         }
 
-#if ONEUP_FIREBASE_MESSAGING
+#if UNITY_WEBGL && !UNITY_EDITOR
+        Fail("Firebase Messaging does not run in web builds.");
+#elif ONEUP_FIREBASE_MESSAGING
         try
         {
             FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(OnDependencies);
